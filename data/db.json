@@ -1,32 +1,7 @@
 {
   "students": [
     {
-      "id": "2",
-      "name": "Olha Kovalenko",
-      "age": 16,
-      "course": "Game Development",
-      "skills": [
-        "C#",
-        "Unity"
-      ],
-      "email": "olha.kovalenko@example.com",
-      "isEnrolled": true
-    },
-    {
-      "id": "3",
-      "name": "Dmytro Shevchenko",
-      "age": 14,
-      "course": "Mobile App Development",
-      "skills": [
-        "Java",
-        "Kotlin",
-        "Android Studio"
-      ],
-      "email": "dmytro.shevchenko@example.com",
-      "isEnrolled": false
-    },
-    {
-      "id": "4",
+      "id": "1",
       "name": "Anastasia Ivanova",
       "age": 17,
       "course": "Data Science",
@@ -39,7 +14,7 @@
       "isEnrolled": true
     },
     {
-      "id": "5",
+      "id": "2",
       "name": "Mykola Bondarenko",
       "age": 15,
       "course": "Cybersecurity",

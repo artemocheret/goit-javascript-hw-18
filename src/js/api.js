@@ -1,27 +1,53 @@
 // READ
-export const getAllStudents = () => {
+export const getAllStudents = async () => {
   const url = "http://localhost:5000/students";
-  return fetch(url)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`Error: ${response.statusText}`);
-      }
-      return response.json();
-    })
-    .catch((err) => console.error(err));
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Помилка при отриманні усіх студентів: ${response.statusText}`);
+  }
+  return await response.json();
 };
 
 // DELETE
-export const deleteStudent = (id, student) => {
+export const deleteStudent = async (id) => {
   const url = `http://localhost:5000/students/${id}`;
-  return fetch(url, {
+  const response = await fetch(url, {
     method: "DELETE",
-  })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`Error: ${response.statusText}`);
-      }
-      return response.json();
-    })
-    .catch((err) => console.error(err));
+  });
+  if (!response.ok) {
+    throw new Error(`Error: ${response.statusText}`);
+  }
+  return await response.json();
+};
+
+// CREATE
+export const createStudent = async (student) => {
+  const url = "http://localhost:5000/students";
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(student),
+  });
+  if (!response.ok) {
+    throw new Error(`Error: ${response.statusText}`);
+  }
+  return await response.json();
+};
+
+// UPDATE
+export const updateStudent = async (id, student) => {
+  const url = `http://localhost:5000/students/${id}`;
+  const response = await fetch(url, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(student),
+  });
+  if (!response.ok) {
+    throw new Error(`Error: ${response.statusText}`);
+  }
+  return await response.json();
 };
